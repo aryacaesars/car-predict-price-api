@@ -2,7 +2,7 @@ from flask import Flask, request, jsonify
 import pickle
 import pandas as pd
 
-app = Flask(__name__)
+application  = Flask(__name__)
 
 # Load model secara global agar hanya dipanggil sekali saat server jalan
 try:
@@ -12,7 +12,7 @@ except FileNotFoundError:
     print("Error: File model_harga_mobil.pkl tidak ditemukan!")
     model = None
 
-@app.route('/predict', methods=['POST'])
+@application.route('/predict', methods=['POST'])
 def predict_price():
     if model is None:
         return jsonify({'status': 'error', 'message': 'Model tidak siap.'}), 500
@@ -57,4 +57,4 @@ def predict_price():
 
 if __name__ == '__main__':
     # Jalankan server Flask di port 5000
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    application.run(debug=True, host='0.0.0.0', port=5000)
